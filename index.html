@@ -1,11 +1,374 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>My Technical Site</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phan Công Huân — Aerospace &amp; CFD Engineer</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --text: #1a1d21;
+      --muted: #5c6370;
+      --border: #e5e7eb;
+      --accent: #0f4c81;
+      --accent-soft: #eef4fa;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --surface: #171a21;
+        --text: #e6e8ec;
+        --muted: #9aa3b2;
+        --border: #262b36;
+        --accent: #6ea8fe;
+        --accent-soft: #1a2433;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    /* Top Navigation */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    nav a {
+      margin-left: 1.25rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--text); text-decoration: none; }
+
+    /* Main Layout */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 3rem;
+    }
+
+    /* Profile Sidebar */
+    aside {
+      position: sticky;
+      top: 5.5rem;
+      align-self: start;
+    }
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    aside h1 {
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+      letter-spacing: -0.02em;
+    }
+    .role {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+    .meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      list-style: none;
+      margin-bottom: 1.25rem;
+    }
+    .meta li { margin-bottom: 0.35rem; }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      background: var(--surface);
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Content Sections */
+    section { margin-bottom: 2.75rem; }
+    section h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+    p { margin-bottom: 1rem; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .tag {
+      font-size: 0.82rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Cards for Projects / Notes */
+    .card {
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      margin-bottom: 1rem;
+    }
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.3rem;
+    }
+    .card .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      font-size: 0.94rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .card a.more {
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* Timeline */
+    .item {
+      margin-bottom: 1.1rem;
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .item-title { font-weight: 600; }
+    .item-date { font-size: 0.85rem; color: var(--muted); }
+    .item-desc { font-size: 0.93rem; color: var(--muted); margin-top: 0.2rem; }
+
+    footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding-top: 2rem;
+      }
+      aside {
+        position: static;
+        text-align: center;
+      }
+      .avatar { margin: 0 auto 1rem; }
+      .links { justify-content: center; }
+      nav a { margin-left: 0.85rem; font-size: 0.88rem; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Hello, I'm [Your Name]</h1>
-  <p>Welcome to my engineering profile and technical notes.</p>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#top">Phan Công Huân</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#notes">Notes &amp; Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Sidebar Profile -->
+    <aside>
+      <!-- To use a real photo, upload avatar.jpg to your repo and replace the initials below with: <img src="avatar.jpg" alt="Phan Công Huân" /> -->
+      <div class="avatar">PH</div>
+      <h1>Phan Công Huân</h1>
+      <p class="role">PhD · Aerospace &amp; CFD Engineer</p>
+      <ul class="meta">
+        <li>📍 Toulouse, France</li>
+        <li>✈️ Aerothermics &amp; Multiphase CFD</li>
+      </ul>
+      <div class="links">
+        <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="mailto:you@example.com">Email</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div>
+      <section id="about">
+        <h2>About</h2>
+        <p>
+          I am an aerospace and Computational Fluid Dynamics (CFD) engineer specializing in
+          aerothermics, propulsion, ventilation, and multiphase flows. I hold a PhD in fluid
+          mechanics and aerothermics and work on physics-based modeling, numerical automation,
+          and scientific machine learning for engineering applications.
+        </p>
+        <p>
+          This site gathers my technical notes, tutorials, and selected project summaries.
+        </p>
+        <div class="tags">
+          <span class="tag">CFD / Ansys Fluent</span>
+          <span class="tag">Aerothermics</span>
+          <span class="tag">Multiphase Flows</span>
+          <span class="tag">PINNs &amp; SciML</span>
+          <span class="tag">Python Automation</span>
+        </div>
+      </section>
+
+      <section id="notes">
+        <h2>Technical Notes &amp; Projects</h2>
+
+        <div class="card">
+          <h3>Multiphase Modeling &amp; Phase Change Notes</h3>
+          <div class="subtitle">Technical Note · CFD</div>
+          <p>
+            Practical notes on Mixture models, phase change formulations (Lee / Hertz–Knudsen),
+            and thermal non-equilibrium modeling in transient simulations.
+          </p>
+          <a class="more" href="#">Read notes →</a>
+        </div>
+
+        <div class="card">
+          <h3>Physics-Informed Neural Networks (PINNs) for CFD</h3>
+          <div class="subtitle">Study Log · SciML</div>
+          <p>
+            Experiments and comparisons between JAX and PyTorch for PDE residuals,
+            automatic differentiation, and surrogate modeling in fluid dynamics.
+          </p>
+          <a class="more" href="#">Explore →</a>
+        </div>
+
+        <div class="card">
+          <h3>CFD Automation &amp; Post-Processing Workflows</h3>
+          <div class="subtitle">Guide · Python &amp; TUI</div>
+          <p>
+            Structuring reproducible simulation pipelines using scripting, automated case
+            setups, and Python-based analysis scripts.
+          </p>
+          <a class="more" href="#">View guide →</a>
+        </div>
+      </section>
+
+      <section id="experience">
+        <h2>Experience &amp; Education</h2>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Aerothermics &amp; CFD Engineer</span>
+            <span class="item-date">Toulouse, France</span>
+          </div>
+          <div class="item-desc">
+            Thermal modeling, ventilation, propulsion, and multiphase fluid dynamics simulations.
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">PhD in Fluid Mechanics &amp; Aerothermics</span>
+            <span class="item-date">France</span>
+          </div>
+          <div class="item-desc">
+            Doctoral research in fluid mechanics, heat transfer, and numerical modeling.
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>
+          Feel free to reach out via <a href="mailto:you@example.com">email</a> or connect on
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Phan Công Huân · Built with GitHub Pages
+  </footer>
+
 </body>
 </html>
